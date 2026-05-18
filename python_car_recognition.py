@@ -3,7 +3,7 @@ import numpy as np
 
 cap = cv2.VideoCapture('./cars_motorway.mp4')
 
-object_background_subtractor = cv2.createBackgroundSubtractorMOG2(history=4)
+object_background_subtractor = cv2.createBackgroundSubtractorMOG2(history=2)
 kernel = np.ones((3, 3), np.uint8)
 kernel2 = None
 
@@ -31,7 +31,7 @@ while True:
 
             cv2.putText(FrameCopy, 'Car Detected', (x, y - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.3, (0, 255, 0), 2)
 
-    #cv2.imshow('fmask', fmask)
+    cv2.imshow('fmask', fmask)
     cv2.imshow('Car Detection', FrameCopy)
 
     if cv2.waitKey(1) & 0xFF == ord('q'):
